@@ -1,21 +1,38 @@
 import express from "express";
 
-let app = express()
+import path from "node:path";
 
-const PORT = process.env.PORT || 3000
+import { fileURLToPath } from "node:url";
+import homeRouter from "./routes/homeRouter.js";
+import categoryRouter from "./routes/categoryRouter.js";
+import ItemRouter from "./routes/itemRouter.js";
 
-app.get("/", (req, res)=>{
-    res.send("Hello World")
-})
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
+let app = express();
 
-app.listen(PORT, (error)=>{
-    if (error)
-    {
-        console.log("Error occured")
-    }
+// app.js
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
 
-    else{
-        console.log(`The app is running on port ${PORT}`)
-    }
-})
+// static content
+// app.js
+const assetsPath = path.join(__dirname, "public");
+app.use(express.static(assetsPath));
+
+app.use(express.urlencoded({ extended: true }));
+
+const PORT = process.env.PORT || 8000;
+
+app.use("/", homeRouter);
+app.use("/categorie{s}", categoryRouter);
+app.use("/item{s}", ItemRouter);
+
+app.listen(PORT, (error) => {
+  if (error) {
+    console.log("Error occured");
+  } else {
+    console.log(`The app is running on port ${PORT}`);
+  }
+});
