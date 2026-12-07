@@ -26,7 +26,7 @@ app.use(express.urlencoded({ extended: true }));
 const PORT = process.env.PORT || 8000;
 
 app.use("/", homeRouter);
-app.use("/categorie{s}", categoryRouter);
+app.use("/categories", categoryRouter);
 app.use("/item{s}", ItemRouter);
 
 app.listen(PORT, (error) => {

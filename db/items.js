@@ -1,75 +1,64 @@
 import pool from "./db.js";
 
-
 async function createItems(item) {
-    const { category_id, item_name, price, stock } = item;
+  const { category_id, item_name, price, stock } = item;
 
-    const query = `
+  const query = `
         INSERT INTO items (category_id, item_name, price, stock)
         VALUES ($1, $2, $3, $4)
         RETURNING *;
     `;
 
-    const { rows } = await pool.query(query, [
-        category_id,
-        item_name,
-        price,
-        stock
-    ]);
+  const { rows } = await pool.query(query, [
+    category_id,
+    item_name,
+    price,
+    stock,
+  ]);
 
-    return rows[0];
+  return rows[0];
 }
 
-
 async function getAllItems(params = {}) {
-    const {
-        category_id,
-        search,
-        sortBy = "item_id",
-        order = "ASC",
-        limit = 20,
-        offset = 0
-    } = params;
+  const {
+    category_id,
+    search,
+    sortBy = "item_id",
+    order = "ASC",
+    limit = 20,
+    offset = 0,
+  } = params;
 
-    const allowedSortColumns = [
-        "item_id",
-        "item_name",
-        "price",
-        "stock"
-    ];
+  const allowedSortColumns = ["item_id", "item_name", "price", "stock"];
 
-    const sortColumn = allowedSortColumns.includes(sortBy)
-        ? sortBy
-        : "item_id";
+  const sortColumn = allowedSortColumns.includes(sortBy) ? sortBy : "item_id";
 
-    const sortOrder = order.toUpperCase() === "DESC"
-        ? "DESC"
-        : "ASC";
+  const sortOrder = order.toUpperCase() === "DESC" ? "DESC" : "ASC";
 
-    const conditions = [];
-    const values = [];
+  const conditions = [];
+  const values = [];
 
-    if (category_id !== undefined) {
-        values.push(category_id);
-        conditions.push(`category_id = $${values.length}`);
-    }
+  if (category_id !== undefined) {
+    values.push(category_id);
+    conditions.push(`category_id = $${values.length}`);
+  }
 
-    if (search) {
-        values.push(`%${search}%`);
-        conditions.push(`item_name ILIKE $${values.length}`);
-    }
+  if (search) {
+    values.push(`%${search}%`);
+    conditions.push(`item_name ILIKE $${values.length}`);
+  }
 
-    const whereClause = conditions.length
-        ? `WHERE ${conditions.join(" AND ")}`
-        : "";
+  const whereClause = conditions.length
+    ? `WHERE ${conditions.join(" AND ")}`
+    : "";
 
-    values.push(limit);
-    const limitPosition = values.length;
+  values.push(limit);
+  const limitPosition = values.length;
 
-    values.push(offset);
-    const offsetPosition = values.length;
+  values.push(offset);
+  const offsetPosition = values.length;
 
-    const query = `
+  const query = `
         SELECT
             i.item_id,
             i.item_name,
@@ -86,14 +75,13 @@ async function getAllItems(params = {}) {
         OFFSET $${offsetPosition};
     `;
 
-    const { rows } = await pool.query(query, values);
+  const { rows } = await pool.query(query, values);
 
-    return rows;
+  return rows;
 }
 
-
 async function getItemdetail(item_id) {
-    const query = `
+  const query = `
         SELECT
             i.item_id,
             i.item_name,
@@ -107,31 +95,28 @@ async function getItemdetail(item_id) {
         WHERE i.item_id = $1;
     `;
 
-    const { rows } = await pool.query(query, [item_id]);
+  const { rows } = await pool.query(query, [item_id]);
 
-    return rows[0] || null;
+  return rows[0] || null;
 }
 
-
 async function getAllItemOverview() {
-
-    const [
-        totalItems,
-        itemsPerCategory,
-        unavailableItems,
-        categoryWithMostItems,
-        mostExpensiveItems,
-        leastExpensiveItems
-    ] = await Promise.all([
-
-        // Total number of items
-        pool.query(`
+  const [
+    totalItems,
+    itemsPerCategory,
+    unavailableItems,
+    categoryWithMostItems,
+    mostExpensiveItems,
+    leastExpensiveItems,
+  ] = await Promise.all([
+    // Total number of items
+    pool.query(`
             SELECT COUNT(*)::INTEGER AS total_items
             FROM items;
         `),
 
-        // Total items in each category
-        pool.query(`
+    // Total items in each category
+    pool.query(`
             SELECT
                 c.id AS category_id,
                 c.category_name,
@@ -143,8 +128,8 @@ async function getAllItemOverview() {
             ORDER BY total_items DESC;
         `),
 
-        // Items that are out of stock
-        pool.query(`
+    // Items that are out of stock
+    pool.query(`
             SELECT
                 i.item_id,
                 i.item_name,
@@ -157,8 +142,8 @@ async function getAllItemOverview() {
             WHERE i.stock = 0;
         `),
 
-        // Category with the most items
-        pool.query(`
+    // Category with the most items
+    pool.query(`
             WITH category_counts AS (
                 SELECT
                     c.id,
@@ -177,8 +162,8 @@ async function getAllItemOverview() {
             );
         `),
 
-        // Most expensive items
-        pool.query(`
+    // Most expensive items
+    pool.query(`
             SELECT
                 i.item_id,
                 i.item_name,
@@ -193,8 +178,8 @@ async function getAllItemOverview() {
             );
         `),
 
-        // Least expensive items
-        pool.query(`
+    // Least expensive items
+    pool.query(`
             SELECT
                 i.item_id,
                 i.item_name,
@@ -207,24 +192,17 @@ async function getAllItemOverview() {
                 SELECT MIN(price)
                 FROM items
             );
-        `)
+        `),
+  ]);
 
-    ]);
-
-    return {
-        totalItems: totalItems.rows[0],
-        itemsPerCategory: itemsPerCategory.rows,
-        unavailableItems: unavailableItems.rows,
-        categoryWithMostItems: categoryWithMostItems.rows,
-        mostExpensiveItems: mostExpensiveItems.rows,
-        leastExpensiveItems: leastExpensiveItems.rows
-    };
+  return {
+    totalItems: totalItems.rows[0],
+    itemsPerCategory: itemsPerCategory.rows,
+    unavailableItems: unavailableItems.rows,
+    categoryWithMostItems: categoryWithMostItems.rows,
+    mostExpensiveItems: mostExpensiveItems.rows,
+    leastExpensiveItems: leastExpensiveItems.rows,
+  };
 }
 
-
-export {
-    createItems,
-    getAllItems,
-    getItemdetail,
-    getAllItemOverview
-}
+export { createItems, getAllItems, getItemdetail, getAllItemOverview };

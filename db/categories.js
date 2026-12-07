@@ -1,46 +1,43 @@
 import pool from "./db.js";
 
 async function createCategories(category_name) {
-    const query = `
+  const query = `
         INSERT INTO categories (category_name)
         VALUES ($1)
         RETURNING *;
     `;
 
-    const { rows } = await pool.query(query, [category_name]);
+  const { rows } = await pool.query(query, [category_name]);
 
-    return rows[0];
+  return rows[0];
 }
 
-
 async function getAllCategories() {
-    const query = `
+  const query = `
         SELECT *
         FROM categories
         ORDER BY id;
     `;
 
-    const { rows } = await pool.query(query);
+  const { rows } = await pool.query(query);
 
-    return rows;
+  return rows;
 }
 
-
 async function getCategorydetail(category_id) {
-    const query = `
+  const query = `
         SELECT *
         FROM categories
         WHERE id = $1;
     `;
 
-    const { rows } = await pool.query(query, [category_id]);
+  const { rows } = await pool.query(query, [category_id]);
 
-    return rows[0] || null;
+  return rows[0] || null;
 }
 
-
 async function getCategoriesOverview() {
-    const query = `
+  const query = `
         SELECT
             c.id,
             c.category_name,
@@ -54,15 +51,14 @@ async function getCategoriesOverview() {
         ORDER BY c.id;
     `;
 
-    const { rows } = await pool.query(query);
+  const { rows } = await pool.query(query);
 
-    return rows;
+  return rows;
 }
 
-
 export {
-    createCategories,
-    getAllCategories,
-    getCategorydetail,
-    getCategoriesOverview
+  createCategories,
+  getAllCategories,
+  getCategorydetail,
+  getCategoriesOverview,
 };
