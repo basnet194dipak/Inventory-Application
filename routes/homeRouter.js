@@ -1,9 +1,8 @@
 import { Router } from "express";
+import indexController from "../controller/indexController.js";
 
 const homeRouter = Router();
 
-homeRouter.get("/", (req, res) => {
-  res.send("Hello World");
-});
+homeRouter.get("/", indexController);
 
 export default homeRouter;
