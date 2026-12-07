@@ -7,6 +7,21 @@
 </head>
 <body>
     <%- include('navbar') %>
-    <%= message %>
+    
+    <form action="/categories/create" method="POST">
+        <div>
+            <label for="category_name">Category Name</label>
+            <input
+                type="text"
+                id="category_name"
+                name="category_name"
+                placeholder="Enter category name"
+                required
+            >
+        </div>
+
+        <button type="submit">Create Category</button>
+    </form>
+
 </body>
 </html>

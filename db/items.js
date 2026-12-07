@@ -1,4 +1,4 @@
-import pool from "./db.js";
+import { pool } from "pool.js";
 
 async function createItems(item) {
   const { category_id, item_name, price, stock } = item;

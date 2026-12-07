@@ -1,4 +1,4 @@
-import pool from "./db.js";
+import { pool } from "./pool.js";
 
 async function createCategories(category_name) {
   const query = `

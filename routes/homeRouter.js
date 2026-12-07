@@ -3,6 +3,6 @@ import indexController from "../controller/indexController.js";
 
 const homeRouter = Router();
 
-homeRouter.get("/", indexController);
+homeRouter.get("/{home}", indexController);
 
 export default homeRouter;

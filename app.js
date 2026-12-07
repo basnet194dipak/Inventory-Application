@@ -1,6 +1,7 @@
 import express from "express";
 
 import path from "node:path";
+import "dotenv/config";
 
 import { fileURLToPath } from "node:url";
 import homeRouter from "./routes/homeRouter.js";
@@ -25,9 +26,15 @@ app.use(express.urlencoded({ extended: true }));
 
 const PORT = process.env.PORT || 8000;
 
-app.use("/", homeRouter);
 app.use("/categories", categoryRouter);
 app.use("/item{s}", ItemRouter);
+app.use("/", homeRouter);
+
+app.get("/{*splat}", (req, res) => {
+  res.send(
+    "/{*splat} is a great way to catch all otherwise unmatched paths, e.g. for custom 404 error handling.",
+  );
+});
 
 app.listen(PORT, (error) => {
   if (error) {
