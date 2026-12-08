@@ -7,6 +7,40 @@
 </head>
 <body>
     <%- include('navbar')%>
-    <%= message %>
+    <% if (message.length > 0) { %>
+
+        <h2>Available Items</h2>
+
+            <table border="1" cellpadding="10">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Category</th>
+                        <th>Category ID</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% message.forEach(item => { %>
+                        <tr>
+                            <td><%= item.item_id %></td>
+                            <td><%= item.item_name %></td>
+                            <td>Rs. <%= item.price %></td>
+                            <td><%= item.stock %></td>
+                            <td><%= item.category_name %></td>
+                            <td><%= item.category_id %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+
+    <% } else { %>
+
+        <p>No items available.</p>
+
+    <% } %>
 </body>
 </html>

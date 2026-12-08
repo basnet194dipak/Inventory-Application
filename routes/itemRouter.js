@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {
-  getAllItems,
-  createItems,
+  getAllItem,
+  createItem,
   putItemInDb,
   getItemDetail,
   getItemByCategory,
@@ -9,9 +9,9 @@ import {
 
 const ItemRouter = Router();
 
-ItemRouter.get("/{all}/", getAllItems);
+ItemRouter.get("/{all}/", getAllItem);
 
-ItemRouter.get("/create/", createItems);
+ItemRouter.get("/create/", createItem);
 
 ItemRouter.post("/create/", putItemInDb);
 
