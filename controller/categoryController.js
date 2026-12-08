@@ -2,7 +2,6 @@ import {
   createCategories,
   getAllCategories,
   getCategorydetail,
-  getCategoriesOverview,
 } from "../db/categories.js";
 
 async function getAllCategory(req, res) {
@@ -27,8 +26,10 @@ async function putCategory_in_db(req, res) {
 }
 
 async function getSpecificCategory(req, res) {
-  const { category_id } = req.category_id;
-  getCategorydetail(category_id);
+  const { category_id } = req.params;
+  const category_Detail = getCategorydetail(Number(category_id));
+  console.log(category_Detail);
+  res.render("category_detail", { message: category_Detail });
 }
 
 export {

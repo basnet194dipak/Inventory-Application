@@ -31,9 +31,7 @@ app.use("/item{s}", ItemRouter);
 app.use("/", homeRouter);
 
 app.get("/{*splat}", (req, res) => {
-  res.send(
-    "/{*splat} is a great way to catch all otherwise unmatched paths, e.g. for custom 404 error handling.",
-  );
+  res.render("404");
 });
 
 app.listen(PORT, (error) => {

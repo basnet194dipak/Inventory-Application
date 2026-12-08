@@ -1,11 +1,6 @@
 import { getAllCategories } from "../db/categories.js";
 
-import {
-  createItems,
-  getAllItems,
-  getItemdetail,
-  getAllItemOverview,
-} from "../db/items.js";
+import { createItems, getAllItems, getItemdetail } from "../db/items.js";
 
 async function getAllItem(req, res) {
   const items = await getAllItems();

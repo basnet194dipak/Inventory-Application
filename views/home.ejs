@@ -7,6 +7,156 @@
 </head>
 <body>
     <%- include('navbar') %>
-    <%= message %>
+    <h1>Inventory Dashboard</h1>
+
+    <!-- Category Overview -->
+    <h2>Category Overview</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Category Name</th>
+                <th>Total Items</th>
+                <th>Total Stock</th>
+                <th>Total Inventory Value</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% category_overview.forEach(category => { %>
+                <tr>
+                    <td><%= category.id %></td>
+                    <td><%= category.category_name %></td>
+                    <td><%= category.total_items %></td>
+                    <td><%= category.total_stock %></td>
+                    <td><%= Number(category.total_inventory_value).toLocaleString() %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+
+    <!-- Total Items -->
+    <h2>Total Items</h2>
+
+    <p>
+        <%= item_Overview.totalItems.total_items %>
+    </p>
+
+
+    <!-- Items Per Category -->
+    <h2>Items Per Category</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Category ID</th>
+                <th>Category Name</th>
+                <th>Total Items</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% item_Overview.itemsPerCategory.forEach(category => { %>
+                <tr>
+                    <td><%= category.category_id %></td>
+                    <td><%= category.category_name %></td>
+                    <td><%= category.total_items %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+
+    <!-- Unavailable Items -->
+    <h2>Unavailable Items</h2>
+
+    <% if (item_Overview.unavailableItems.length === 0) { %>
+        <p>No unavailable items.</p>
+    <% } else { %>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% item_Overview.unavailableItems.forEach(item => { %>
+                    <tr>
+                        <td><%= item.item_name %></td>
+                        <td><%= item.category_name %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+    <% } %>
+
+
+    <!-- Category With Most Items -->
+    <h2>Category With Most Items</h2>
+
+    <% item_Overview.categoryWithMostItems.forEach(category => { %>
+        <p>
+            <strong><%= category.category_name %></strong> -
+            <%= category.total_items %> items
+        </p>
+    <% }) %>
+
+
+    <!-- Most Expensive Items -->
+    <h2>Most Expensive Items</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Item ID</th>
+                <th>Item Name</th>
+                <th>Price</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% item_Overview.mostExpensiveItems.forEach(item => { %>
+                <tr>
+                    <td><%= item.item_id %></td>
+                    <td><%= item.item_name %></td>
+                    <td><%= Number(item.price).toLocaleString() %></td>
+                    <td><%= item.category_name %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+
+    <!-- Least Expensive Items -->
+    <h2>Least Expensive Items</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Item ID</th>
+                <th>Item Name</th>
+                <th>Price</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% item_Overview.leastExpensiveItems.forEach(item => { %>
+                <tr>
+                    <td><%= item.item_id %></td>
+                    <td><%= item.item_name %></td>
+                    <td><%= Number(item.price).toLocaleString() %></td>
+                    <td><%= item.category_name %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
 </body>
 </html>
