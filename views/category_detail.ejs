@@ -7,6 +7,18 @@
 </head>
 <body>
     <%- include('navbar')%>
-    <%= message %>
+        <h1>Category Details</h1>
+
+    <table border="1">
+        <tr>
+            <th>Category ID</th>
+            <td><%= message.id %></td>
+        </tr>
+
+        <tr>
+            <th>Category Name</th>
+            <td><%= message.category_name %></td>
+        </tr>
+    </table>
 </body>
 </html>

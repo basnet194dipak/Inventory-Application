@@ -27,7 +27,7 @@
                     <% message.forEach(item => { %>
                         <tr>
                             <td><%= item.item_id %></td>
-                            <td><%= item.item_name %></td>
+                            <td><a href="items/<%= item.item_id %>/details"><%= item.item_name %></a></td>
                             <td>Rs. <%= item.price %></td>
                             <td><%= item.stock %></td>
                             <td><%= item.category_name %></td>

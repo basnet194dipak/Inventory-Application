@@ -4,7 +4,6 @@ import { createItems, getAllItems, getItemdetail } from "../db/items.js";
 
 async function getAllItem(req, res) {
   const items = await getAllItems();
-  console.log(items);
   res.render("item_list", { message: items });
 }
 
@@ -15,8 +14,6 @@ async function createItem(req, res) {
 
 async function putItemInDb(req, res) {
   // receive fourm data and pass it to database
-  console.log(req.body);
-  // createItems(req.body)
   const { item_name, category_id, price, stock } = req.body;
   const item = {
     category_id: Number(category_id),
@@ -24,11 +21,15 @@ async function putItemInDb(req, res) {
     price: Number(price),
     stock: Number(stock),
   };
-  createItems(item);
+  await createItems(item);
   res.redirect("/items/all");
 }
 
-async function getItemDetail(req, res) {}
+async function getItemDetail(req, res) {
+  const { item_id } = req.params;
+  const item_detail = await getItemdetail(Number(item_id));
+  res.render("item_detail", { message: item_detail });
+}
 
 async function getItemByCategory(req, res) {}
 
