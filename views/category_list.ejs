@@ -3,12 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CategoryList</title>
+    <title>Categories | Inventory</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <%- include('navbar')%>
-    <% message.forEach(category => { %>
-        <p><%= category.id %>: <a href="/categories/<%= category.id %>/details"><%= category.category_name %></a></p>
-    <% }) %>
+    <div class="app-shell">
+        <%- include('navbar') %>
+        <main class="page">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Catalog</p>
+                    <h1>Categories</h1>
+                    <p class="page-subtitle">Organize inventory into clear, manageable groups.</p>
+                </div>
+                <a class="action-button primary" href="/categories/create">+ New category</a>
+            </header>
+            <% if (message.length === 0) { %>
+                <section class="panel"><div class="empty-state">No categories have been added yet.</div></section>
+            <% } else { %>
+                <section class="category-grid">
+                    <% message.forEach(category => { %>
+                        <a class="category-card" href="/categories/<%= category.id %>/details">
+                            <span class="card-kicker">Category <%= category.id %></span>
+                            <h2><%= category.category_name %></h2>
+                            <span class="table-link">View details →</span>
+                        </a>
+                    <% }) %>
+                </section>
+            <% } %>
+        </main>
+    </div>
 </body>
 </html>

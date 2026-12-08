@@ -3,44 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ItemList</title>
+    <title>Items | Inventory</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <%- include('navbar')%>
-    <% if (message.length > 0) { %>
-
-        <h2>Available Items</h2>
-
-            <table border="1" cellpadding="10">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Item Name</th>
-                        <th>Price</th>
-                        <th>Stock</th>
-                        <th>Category</th>
-                        <th>Category ID</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <% message.forEach(item => { %>
-                        <tr>
-                            <td><%= item.item_id %></td>
-                            <td><a href="items/<%= item.item_id %>/details"><%= item.item_name %></a></td>
-                            <td>Rs. <%= item.price %></td>
-                            <td><%= item.stock %></td>
-                            <td><%= item.category_name %></td>
-                            <td><%= item.category_id %></td>
-                        </tr>
-                    <% }) %>
-                </tbody>
-            </table>
-
-    <% } else { %>
-
-        <p>No items available.</p>
-
-    <% } %>
+    <div class="app-shell">
+        <%- include('navbar') %>
+        <main class="page">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Catalog</p>
+                    <h1>Items</h1>
+                    <p class="page-subtitle">Browse and manage products in your inventory.</p>
+                </div>
+                <a class="action-button primary" href="/items/create">+ Add item</a>
+            </header>
+            <% if (message.length > 0) { %>
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>Available items</h2>
+                        <span class="count-badge"><%= message.length %></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Item</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+                            </thead>
+                            <tbody>
+                                <% message.forEach(item => { %>
+                                    <tr>
+                                        <td><a class="table-link" href="/items/<%= item.item_id %>/details"><%= item.item_name %></a></td>
+                                        <td><%= item.category_name %></td>
+                                        <td class="money">Rs. <%= Number(item.price).toLocaleString() %></td>
+                                        <td><span class="stock <%= Number(item.stock) < 10 ? 'low' : '' %>"><%= item.stock %> in stock</span></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            <% } else { %>
+                <section class="panel"><div class="empty-state">No items are available.</div></section>
+            <% } %>
+        </main>
+    </div>
 </body>
 </html>

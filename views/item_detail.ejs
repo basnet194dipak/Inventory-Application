@@ -3,42 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title><%= message.item_name %> | Inventory</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <%- include('navbar')%>
-    <h1>Item Details</h1>
-
-        <table border="1">
-            <tr>
-                <th>Item ID</th>
-                <td><%= message.item_id %></td>
-            </tr>
-
-            <tr>
-                <th>Item Name</th>
-                <td><%= message.item_name %></td>
-            </tr>
-
-            <tr>
-                <th>Price</th>
-                <td>Rs. <%= Number(message.price).toLocaleString() %></td>
-            </tr>
-
-            <tr>
-                <th>Stock</th>
-                <td><%= message.stock %></td>
-            </tr>
-
-            <tr>
-                <th>Category ID</th>
-                <td><%= message.category_id %></td>
-            </tr>
-
-            <tr>
-                <th>Category Name</th>
-                <td><%= message.category_name %></td>
-            </tr>
-        </table>
+    <div class="app-shell">
+        <%- include('navbar') %>
+        <main class="page">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Item details</p>
+                    <h1><%= message.item_name %></h1>
+                </div>
+                <a class="action-button secondary" href="/items/all">← All items</a>
+            </header>
+            <section class="detail-card">
+                <table>
+                    <tbody>
+                        <tr><th>Item ID</th><td><%= message.item_id %></td></tr>
+                        <tr><th>Item name</th><td><strong><%= message.item_name %></strong></td></tr>
+                        <tr><th>Price</th><td class="money">Rs. <%= Number(message.price).toLocaleString() %></td></tr>
+                        <tr><th>Stock</th><td><span class="stock <%= Number(message.stock) < 10 ? 'low' : '' %>"><%= message.stock %> in stock</span></td></tr>
+                        <tr><th>Category</th><td><%= message.category_name %></td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
 </body>
 </html>

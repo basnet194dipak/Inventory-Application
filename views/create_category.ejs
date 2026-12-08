@@ -3,25 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>New category | Inventory</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <%- include('navbar') %>
-    
-    <form action="/categories/create" method="POST">
-        <div>
-            <label for="category_name">Category Name</label>
-            <input
-                type="text"
-                id="category_name"
-                name="category_name"
-                placeholder="Enter category name"
-                required
-            >
-        </div>
-
-        <button type="submit">Create Category</button>
-    </form>
-
+    <div class="app-shell">
+        <%- include('navbar') %>
+        <main class="page">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Categories</p>
+                    <h1>Create category</h1>
+                    <p class="page-subtitle">Add a new category to keep inventory organized.</p>
+                </div>
+            </header>
+            <section class="form-card">
+                <form action="/categories/create" method="POST">
+                    <div class="form-group">
+                        <label for="category_name">Category name</label>
+                        <input type="text" id="category_name" name="category_name" placeholder="e.g. Electronics" required>
+                    </div>
+                    <div class="form-actions">
+                        <a class="action-button secondary" href="/categories/all">Cancel</a>
+                        <button class="action-button primary" type="submit">Create category</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
 </body>
 </html>

@@ -3,22 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title><%= message.category_name %> | Inventory</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <%- include('navbar')%>
-        <h1>Category Details</h1>
-
-    <table border="1">
-        <tr>
-            <th>Category ID</th>
-            <td><%= message.id %></td>
-        </tr>
-
-        <tr>
-            <th>Category Name</th>
-            <td><%= message.category_name %></td>
-        </tr>
-    </table>
+    <div class="app-shell">
+        <%- include('navbar') %>
+        <main class="page">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Category details</p>
+                    <h1><%= message.category_name %></h1>
+                </div>
+                <a class="action-button secondary" href="/categories/all">← All categories</a>
+            </header>
+            <section class="detail-card">
+                <table>
+                    <tbody>
+                        <tr><th>Category ID</th><td><%= message.id %></td></tr>
+                        <tr><th>Category name</th><td><strong><%= message.category_name %></strong></td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
 </body>
 </html>

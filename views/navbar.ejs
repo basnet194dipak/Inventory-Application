@@ -1,10 +1,24 @@
-<nav>
-    <button><a href="/">Home</a></button>
-    <button><a href="/categories">Category</a></button>
-    <button><a href="/items">Items</a></button>
-</nav>
+<header class="topbar">
+    <nav class="nav-inner" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="Inventory home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z"/>
+                    <path d="M4 7.5V17l8 4 8-4V7.5M12 12v9"/>
+                </svg>
+            </span>
+            <span>Inventory</span>
+        </a>
 
-<section class="creation">
-    <button><a href="/categories/create">Create New Categories</a></button>
-    <button><a href="/items/create"> Add New Items</a></button>
-</section>
+        <div class="nav-links">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/categories/all">Categories</a>
+            <a class="nav-link" href="/items/all">Items</a>
+        </div>
+
+        <div class="creation">
+            <a class="action-button secondary" href="/categories/create">New category</a>
+            <a class="action-button primary" href="/items/create">Add item</a>
+        </div>
+    </nav>
+</header>
